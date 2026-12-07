@@ -94,17 +94,21 @@ target_link_libraries(obsbot-cli PRIVATE
 )
 
 # Firmware Update CLI
+# Built against SDK 1.0.2: tools/patch-libdev-mtp-close.py only knows that
+# libdev.so, and tools/obsbot-fwupdate.sh loads a patched libdev.so.1.0.2.
+set(FWUPDATE_SDK_DIR ${CMAKE_SOURCE_DIR}/sdk/v1.0.2)
+
 add_executable(obsbot-fwupdate
     src/cli/obsbot_fwupdate.cpp
     src/cli/dev-upgrade.hpp
 )
 
 target_include_directories(obsbot-fwupdate PRIVATE
-    ${SDK_INCLUDE_DIR}
+    ${FWUPDATE_SDK_DIR}/include
 )
 
 target_link_directories(obsbot-fwupdate PRIVATE
-    ${SDK_LIB_DIR}
+    ${FWUPDATE_SDK_DIR}/lib
 )
 
 target_link_libraries(obsbot-fwupdate PRIVATE
@@ -124,6 +128,6 @@ set_target_properties(obsbot-cli PROPERTIES
 )
 
 set_target_properties(obsbot-fwupdate PROPERTIES
-    BUILD_RPATH "${SDK_LIB_DIR}"
+    BUILD_RPATH "${FWUPDATE_SDK_DIR}/lib"
     INSTALL_RPATH "/usr/lib"
 )

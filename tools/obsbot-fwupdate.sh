@@ -6,7 +6,7 @@ ROOT="$(
     pwd
 )"
 
-LIB="$ROOT/sdk/lib/libdev.so.1.0.2"
+LIB="$ROOT/sdk/v1.0.2/lib/libdev.so.1.0.2"
 UPDATER="$ROOT/bin/obsbot-fwupdate"
 PATCHER="$ROOT/tools/patch-libdev-mtp-close.py"
 
