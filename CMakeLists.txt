@@ -93,6 +93,24 @@ target_link_libraries(obsbot-cli PRIVATE
     dev
 )
 
+# Firmware Update CLI
+add_executable(obsbot-fwupdate
+    src/cli/obsbot_fwupdate.cpp
+    src/cli/dev-upgrade.hpp
+)
+
+target_include_directories(obsbot-fwupdate PRIVATE
+    ${SDK_INCLUDE_DIR}
+)
+
+target_link_directories(obsbot-fwupdate PRIVATE
+    ${SDK_LIB_DIR}
+)
+
+target_link_libraries(obsbot-fwupdate PRIVATE
+    dev
+)
+
 # Set RPATH for finding libdev.so
 # Build uses local SDK, install uses system library path
 set_target_properties(obsbot-gui PROPERTIES
@@ -101,6 +119,11 @@ set_target_properties(obsbot-gui PROPERTIES
 )
 
 set_target_properties(obsbot-cli PROPERTIES
+    BUILD_RPATH "${SDK_LIB_DIR}"
+    INSTALL_RPATH "/usr/lib"
+)
+
+set_target_properties(obsbot-fwupdate PROPERTIES
     BUILD_RPATH "${SDK_LIB_DIR}"
     INSTALL_RPATH "/usr/lib"
 )
